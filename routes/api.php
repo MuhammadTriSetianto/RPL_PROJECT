@@ -14,17 +14,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    // BarangMasuk
-    Route::get('/barang-masuk/{id}', [BarangMasukController::class, 'show']);
-    Route::put('/barang-masuk/{id}', [BarangMasukController::class, 'update']);
-    Route::delete('/barang-masuk/{id}', [BarangMasukController::class, 'destroy']);
-    
-    // BarangKeluar
-    Route::put('/barang-keluar/{id}', [BarangKeluarController::class, 'update']);
-    Route::delete('/barang-keluar/{id}', [BarangKeluarController::class, 'destroy']);
-    Route::post('/barang-keluar', [BarangKeluarController::class, 'store']);
 });
 
+// BarangMasuk
+Route::get('/barang-masuk/{id}', [BarangMasukController::class, 'show']);
+Route::put('/barang-masuk/{id}', [BarangMasukController::class, 'update']);
+Route::delete('/barang-masuk/{id}', [BarangMasukController::class, 'destroy']);
+
+// BarangKeluar
+Route::put('/barang-keluar/{id}', [BarangKeluarController::class, 'update']);
+Route::delete('/barang-keluar/{id}', [BarangKeluarController::class, 'destroy']);
+Route::post('/barang-keluar', [BarangKeluarController::class, 'store']);
 // detail barnag keluar dan masuk 
 Route::get('/barang-masuk', [BarangMasukController::class, 'index']);
 Route::post('/barang-masuk', [BarangMasukController::class, 'store']);
